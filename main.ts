@@ -93,6 +93,15 @@ export default class Waypoint extends Plugin {
 			},
 		});
 		this.addCommand({
+			id: "insert_landmark_flag",
+			name: "Insert Landmark flag",
+			editorCallback: (editor) => {
+				const landmarkStr = this.settings.landmarkFlag;
+				const cursor = editor.getCursor();
+				editor.replaceRange(landmarkStr + "\n", cursor);
+			},
+		});
+		this.addCommand({
 			id: "create_waypoint_file_in_active_folder",
 			name: "Create Waypoint file in active folder",
 			callback: async () => {

@@ -83,6 +83,15 @@ export default class Waypoint extends Plugin {
 				this.app.workspace.activeLeaf.openFile(parentPoint);
 			},
 		});
+		this.addCommand({
+			id: "insert_waypoint_flag",
+			name: "Insert Waypoint flag",
+			editorCallback: (editor) => {
+				const waypointStr = this.settings.waypointFlag;
+				const cursor = editor.getCursor();
+				editor.replaceRange(waypointStr + "\n", cursor);
+			},
+		});
 		this.app.workspace.onLayoutReady(async () => {
 			// Register events after layout is built to avoid initial wave of 'create' events
 			this.registerEvent(
